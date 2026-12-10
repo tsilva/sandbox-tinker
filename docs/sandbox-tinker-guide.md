@@ -102,4 +102,4 @@ before this override is published. It is not a claim about every cookbook model.
 The security floor applies to both configurations,
 covering chat-template path traversal and the earlier custom-generation trust
 consent issue. Install with `uv sync --locked --config-file uv.toml`; the
-seven-day release exclusion and existing bad-package constraints remain active.
+24-hour release exclusion and existing bad-package constraints remain active.

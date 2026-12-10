@@ -1,5 +1,5 @@
 required-version = "==0.11.13"
-exclude-newer = "7 days"
+exclude-newer = "24 hours"
 # Project-tested Inkling renderer compatibility; avoids the cookbook's vulnerable cap.
 override-dependencies = ["transformers==5.14.1"]
 constraint-dependencies = [
