@@ -14,9 +14,7 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 
 
 def request_bytes(host_headers: list[tuple[str, str]]) -> bytes:
-    client = H2Connection(
-        H2Configuration(client_side=True, validate_outbound_headers=False)
-    )
+    client = H2Connection(H2Configuration(client_side=True, validate_outbound_headers=False))
     client.initiate_connection()
     preface = client.data_to_send()
     client.send_headers(
@@ -42,9 +40,7 @@ def server_connection() -> H2Connection:
 def test_duplicate_host_headers_are_rejected_before_application_delivery() -> None:
     server = server_connection()
     with pytest.raises(ProtocolError):
-        server.receive_data(
-            request_bytes([("host", "one.test"), ("host", "two.test")])
-        )
+        server.receive_data(request_bytes([("host", "one.test"), ("host", "two.test")]))
     assert server.state_machine.state.name == "CLOSED"
     assert ErrorCodes.PROTOCOL_ERROR.value.to_bytes(4, "big") in server.data_to_send()
 
@@ -67,3 +63,16 @@ def test_lock_uses_patched_h2_and_registry_only_sources() -> None:
         assert "path" not in source, package["name"]
         if registry := source.get("registry"):
             assert registry == "https://pypi.org/simple"
+
+
+def test_tinker_uses_the_meteorjson_compatibility_module() -> None:
+    import meteorjson
+    import orjson
+
+    lock = tomllib.loads((REPOSITORY_ROOT / "uv.lock").read_text("utf-8"))
+    packages = {package["name"] for package in lock["package"]}
+    assert "orjson" not in packages
+    assert {"meteorjson", "meteorjson-orjson"} <= packages
+    assert orjson.loads is meteorjson.loads
+    assert orjson.dumps is meteorjson.dumps
+    assert orjson.loads(orjson.dumps({"items": [1, 2]})) == {"items": [1, 2]}

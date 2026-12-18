@@ -7,6 +7,7 @@ dependencies = [
     "datasets>=4.0.0",
     "python-dotenv>=1.0.0",
     "tinker",
+    "meteorjson[orjson]>=3.13.0,<4",
     "tinker-cookbook[inkling]>=0.5.3",
 ]
 
@@ -29,6 +30,8 @@ target-version = "py311"
 select = ["E", "F", "I", "UP", "B", "SIM"]
 
 [tool.uv]
+# Tinker imports orjson. Use the maintained meteorjson compatibility module instead.
+exclude-dependencies = ["orjson"]
 package = false
 exclude-newer = "24 hours"
 override-dependencies = ["transformers==5.14.1"]
