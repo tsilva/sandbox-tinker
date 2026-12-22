@@ -95,7 +95,7 @@ Generated runs live under ignored `runs/`. Completed paid run directories are im
 ### Dependency security
 
 The committed lock uses an aged, unyanked Transformers release at or above
-5.14.1. A project-scoped override applies to both project and standalone uv configuration,
+5.25.0. A project-scoped override applies to both project and standalone uv configuration,
 because the cookbook currently caps Transformers below the patched release.
 The real Inkling tokenizer/renderer contract and all experiment tests must pass
 before this override is published. It is not a claim about every cookbook model.
